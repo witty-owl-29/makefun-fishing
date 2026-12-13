@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewhistle Bay — Fishing Festival</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  html, body { width: 100%; height: 100%; overflow: hidden; }
+  body {
+    font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+    background: linear-gradient(#7ecbf2, #dff4ff 55%, #bfe8f7);
+    color: #fff6e0;
+  }
+  #scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .panel {
+    background: rgba(9, 36, 56, 0.88);
+    border: 3px solid rgba(242, 209, 107, 0.85);
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0, 20, 40, 0.45);
+    padding: 10px 14px;
+  }
+  /* ---------- top bar ---------- */
+  #topbar {
+    position: absolute; top: 0; left: 0; right: 0; height: 58px;
+    display: flex; align-items: center; gap: 14px; padding: 6px 16px;
+    background: linear-gradient(rgba(7, 30, 48, 0.92), rgba(7, 30, 48, 0.78));
+    border-bottom: 3px solid rgba(242, 209, 107, 0.85);
+    z-index: 5;
+  }
+  #game-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 26px; font-weight: 900; letter-spacing: 1px; color: #ffe98a;
+    text-shadow: 2px 2px 0 #7a4a12, -1px -1px 0 #7a4a12, 0 3px 8px rgba(0,0,0,0.5);
+    white-space: nowrap;
+  }
+  #game-title .sub { font-size: 14px; color: #9fe8ff; letter-spacing: 3px; }
+  .chip {
+    display: flex; align-items: center; gap: 7px;
+    background: rgba(255, 246, 224, 0.12);
+    border: 2px solid rgba(255, 233, 138, 0.55);
+    border-radius: 999px; padding: 4px 14px 4px 10px;
+    font-size: 19px; font-weight: 800; white-space: nowrap;
+  }
+  .chip .dot { width: 18px; height: 18px; border-radius: 50%; flex: none; }
+  #gold-dot { background: radial-gradient(circle at 35% 35%, #fff3b0, #f2b821 70%); border: 2px solid #a87c14; }
+  #level-chip { flex-direction: column; align-items: stretch; gap: 2px; border-radius: 14px; padding: 3px 12px; }
+  #level-line { font-size: 15px; display: flex; justify-content: space-between; gap: 10px; }
+  #xp-track { width: 128px; height: 9px; background: rgba(0,0,0,0.45); border-radius: 99px; overflow: hidden; }
+  #xp-fill { height: 100%; width: 40%; background: linear-gradient(90deg, #7ae08a, #c9f27a); border-radius: 99px; }
+  #clock-chip { margin-left: auto; }
+  /* ---------- event banner ---------- */
+  #event-banner {
+    position: absolute; top: 66px; left: 50%; transform: translateX(-50%);
+    z-index: 5; text-align: center; padding: 7px 26px 8px;
+    background: linear-gradient(90deg, rgba(122, 74, 18, 0.92), rgba(184, 110, 20, 0.95), rgba(122, 74, 18, 0.92));
+    border: 3px solid #ffe98a; border-radius: 999px;
+    box-shadow: 0 4px 16px rgba(0, 20, 40, 0.5);
+    white-space: nowrap;
+  }
+  #event-name { font-size: 23px; font-weight: 900; letter-spacing: 1px; color: #fff6e0; text-shadow: 1px 2px 0 rgba(90,50,0,0.8); }
+  #event-detail { font-size: 14.5px; font-weight: 700; color: #ffe9a3; }
+  /* ---------- side panels ---------- */
+  #left-panel { position: absolute; left: 12px; top: 118px; width: 264px; z-index: 4; }
+  #right-panel { position: absolute; right: 12px; top: 118px; width: 264px; z-index: 4; }
+  .panel h3 {
+    font-size: 15px; letter-spacing: 2.5px; color: #9fe8ff;
+    border-bottom: 2px solid rgba(159, 232, 255, 0.35); padding-bottom: 4px; margin-bottom: 7px;
+  }
+  #catch-count-row { display: flex; align-items: baseline; gap: 10px; }
+  #catch-count { font-size: 58px; font-weight: 900; line-height: 0.95; color: #ffe98a; text-shadow: 2px 3px 0 rgba(122,74,18,0.9); }
+  #catch-count-label { font-size: 16px; font-weight: 800; line-height: 1.15; }
+  #today-line { font-size: 15.5px; font-weight: 800; margin: 4px 0 8px; white-space: nowrap; }
+  #today-line b { color: #7ae08a; }
+  #combo-line { font-size: 14px; white-space: nowrap; font-weight: 800; color: #ffab7a; min-height: 20px; }
+  #log-list { list-style: none; font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+  #log-list li { display: flex; align-items: center; gap: 7px; padding: 2.5px 0; border-bottom: 1px dashed rgba(255,246,224,0.18); }
+  #log-list .fish-dot { width: 13px; height: 13px; border-radius: 50% 50% 50% 4px; flex: none; border: 1.5px solid rgba(0,0,0,0.35); }
+  #log-list .log-kg { margin-left: auto; color: #9fe8ff; }
+  #log-list .log-val { color: #ffe98a; min-width: 52px; text-align: right; }
+  .quest-row { margin-bottom: 8px; }
+  .quest-name { font-size: 15.5px; font-weight: 900; display: flex; justify-content: space-between; }
+  .quest-name .q-prog { color: #7ae08a; }
+  .quest-blurb { font-size: 13px; color: #cfe4f2; font-weight: 600; }
+  .quest-track { height: 8px; background: rgba(0,0,0,0.45); border-radius: 99px; overflow: hidden; margin-top: 3px; }
+  .quest-fill { height: 100%; background: linear-gradient(90deg, #4db2ff, #7ae08a); }
+  #spot-name { font-size: 21px; font-weight: 900; color: #ffe98a; }
+  #spot-blurb { font-size: 13.5px; font-weight: 600; color: #cfe4f2; margin-bottom: 6px; }
+  #spot-species { display: flex; flex-wrap: wrap; gap: 4px; }
+  .species-tag {
+    font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 99px;
+    background: rgba(255,246,224,0.14); border: 1.5px solid rgba(255,246,224,0.4);
+  }
+  /* ---------- centre prompt + meters ---------- */
+  #prompt {
+    position: absolute; left: 50%; bottom: 210px; transform: translateX(-50%);
+    z-index: 6; font-size: 34px; font-weight: 900; letter-spacing: 0.5px; text-align: center;
+    color: #ffffff; text-shadow: 2px 2px 0 rgba(7,40,64,0.9), -2px 2px 0 rgba(7,40,64,0.9), 2px -2px 0 rgba(7,40,64,0.9), -2px -2px 0 rgba(7,40,64,0.9), 0 5px 14px rgba(0,0,0,0.55);
+    white-space: nowrap; pointer-events: none;
+  }
+  #prompt .accent { color: #ffe98a; }
+  #meter-wrap {
+    position: absolute; left: 50%; bottom: 118px; transform: translateX(-50%);
+    width: 470px; z-index: 6; padding: 8px 16px 10px; text-align: center;
+  }
+  #meter-label { font-size: 15px; font-weight: 900; letter-spacing: 2px; color: #9fe8ff; }
+  #meter-track {
+    position: relative; height: 24px; margin-top: 5px;
+    background: rgba(0,0,0,0.5); border: 2.5px solid rgba(255,246,224,0.75); border-radius: 99px; overflow: hidden;
+  }
+  #meter-sweet { position: absolute; top: 0; bottom: 0; background: rgba(122, 224, 138, 0.55); border-left: 2px dashed #dfffd9; border-right: 2px dashed #dfffd9; }
+  #meter-danger { position: absolute; top: 0; bottom: 0; right: 0; background: rgba(232, 69, 46, 0.55); }
+  #meter-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; background: linear-gradient(90deg, #4db2ff, #7ae08a 60%, #f2d16b 82%, #e8452e); }
+  #meter-needle { position: absolute; top: -2px; bottom: -2px; width: 5px; background: #ffffff; box-shadow: 0 0 6px #000; left: 0%; }
+  /* ---------- bottom bar ---------- */
+  #bottombar {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 5;
+    background: linear-gradient(rgba(7, 30, 48, 0.78), rgba(7, 30, 48, 0.94));
+    border-top: 3px solid rgba(242, 209, 107, 0.85);
+    padding: 7px 14px 5px;
+  }
+  #bottom-row { display: flex; align-items: center; gap: 10px; }
+  .gear-chip {
+    background: rgba(255,246,224,0.1); border: 2px solid rgba(255,233,138,0.5);
+    border-radius: 13px; padding: 4px 12px; line-height: 1.12; white-space: nowrap;
+  }
+  .gear-chip .g-label { font-size: 11px; letter-spacing: 2px; color: #9fe8ff; font-weight: 900; }
+  .gear-chip .g-name { font-size: 16.5px; font-weight: 900; }
+  .gear-chip .g-stat { font-size: 12.5px; font-weight: 700; color: #cfe4f2; }
+  button {
+    font-family: inherit; cursor: pointer; border-radius: 13px; font-weight: 900;
+    border: 2.5px solid rgba(255,233,138,0.75); color: #fff6e0;
+    background: linear-gradient(#2e6b9e, #1d4a73); padding: 8px 15px; font-size: 16px;
+    box-shadow: 0 3px 0 rgba(0,0,0,0.45);
+  }
+  button:hover { filter: brightness(1.18); }
+  button:active { transform: translateY(2px); box-shadow: none; }
+  button .key { display: block; font-size: 10.5px; letter-spacing: 1.5px; color: #9fe8ff; }
+  #cast-btn {
+    margin-left: auto; font-size: 24px; padding: 10px 34px; border-radius: 16px;
+    background: linear-gradient(#ffb84d, #e86a1e); border-color: #ffe98a; color: #fff;
+    text-shadow: 1px 2px 0 rgba(122,50,0,0.8);
+  }
+  #footer-counts {
+    text-align: center; font-size: 14.5px; font-weight: 800; letter-spacing: 0.6px;
+    color: #ffe9a3; padding-top: 5px;
+  }
+  #footer-counts .sep { color: #4db2ff; padding: 0 5px; }
+  /* ---------- modal panels ---------- */
+  #modal-backdrop {
+    position: absolute; inset: 0; z-index: 10; display: none;
+    background: rgba(4, 20, 34, 0.45); align-items: center; justify-content: center;
+  }
+  #modal { width: 880px; max-height: 640px; overflow: hidden; padding: 16px 22px; }
+  #modal h2 { font-family: Georgia, serif; font-size: 30px; color: #ffe98a; margin-bottom: 4px; }
+  #modal .modal-sub { font-size: 15px; font-weight: 700; color: #cfe4f2; margin-bottom: 12px; }
+  .shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 22px; }
+  .shop-col h4 { font-size: 16px; letter-spacing: 2px; color: #9fe8ff; margin-bottom: 6px; }
+  .shop-item {
+    display: flex; align-items: center; gap: 9px; padding: 5px 9px; margin-bottom: 5px;
+    background: rgba(255,246,224,0.08); border: 2px solid rgba(255,246,224,0.22); border-radius: 11px;
+  }
+  .shop-item.equipped { border-color: #7ae08a; background: rgba(122,224,138,0.16); }
+  .shop-item .swatch { width: 20px; height: 20px; border-radius: 6px; flex: none; border: 2px solid rgba(0,0,0,0.4); }
+  .shop-item .si-main { line-height: 1.12; }
+  .shop-item .si-name { font-size: 15.5px; font-weight: 900; }
+  .shop-item .si-stat { font-size: 12px; font-weight: 700; color: #cfe4f2; }
+  .shop-item button { margin-left: auto; padding: 5px 13px; font-size: 14px; flex: none; }
+  .collection-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .collection-cell {
+    display: flex; align-items: center; gap: 7px; padding: 5px 8px; border-radius: 10px;
+    background: rgba(255,246,224,0.08); border: 2px solid rgba(255,246,224,0.2); line-height: 1.1;
+  }
+  .collection-cell .fish-dot { width: 16px; height: 16px; border-radius: 50% 50% 50% 4px; flex: none; border: 1.5px solid rgba(0,0,0,0.4); }
+  .collection-cell .c-name { font-size: 13.5px; font-weight: 900; }
+  .collection-cell .c-meta { font-size: 11.5px; font-weight: 700; color: #cfe4f2; }
+  .collection-cell.locked { opacity: 0.45; }
+  .spot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .spot-card { padding: 10px 12px; border-radius: 13px; border: 2.5px solid rgba(255,246,224,0.3); cursor: pointer; line-height: 1.25; }
+  .spot-card:hover { filter: brightness(1.15); }
+  .spot-card.current { border-color: #7ae08a; }
+  .spot-card.locked { opacity: 0.55; cursor: default; }
+  .spot-card .s-name { font-size: 18px; font-weight: 900; }
+  .spot-card .s-blurb { font-size: 12.5px; font-weight: 600; color: #eaf4fb; }
+  .spot-card .s-meta { font-size: 12px; font-weight: 800; color: #ffe98a; margin-top: 3px; }
+  .quest-list-row { display: flex; align-items: center; gap: 12px; padding: 6px 4px; border-bottom: 1px dashed rgba(255,246,224,0.2); }
+  .quest-list-row .q-main { flex: 1; line-height: 1.2; }
+  .board-row { display: flex; justify-content: space-between; font-size: 16px; font-weight: 800; padding: 3px 6px; }
+  .board-row.me { color: #ffe98a; background: rgba(255,233,138,0.14); border-radius: 8px; }
+  /* ---------- catch card + toast ---------- */
+  #catch-card {
+    position: absolute; left: 50%; top: 126px; transform: translateX(-50%) scale(0.9);
+    z-index: 8; text-align: center; padding: 9px 34px 11px; display: none;
+    border-width: 4px;
+  }
+  #catch-rarity { font-size: 16px; font-weight: 900; letter-spacing: 4px; }
+  #catch-name { font-family: Georgia, serif; font-size: 34px; font-weight: 900; color: #ffffff; text-shadow: 2px 3px 0 rgba(7,40,64,0.85); }
+  #catch-stats { font-size: 19px; font-weight: 900; color: #ffe98a; }
+  #toast {
+    position: absolute; left: 50%; top: 122px; transform: translateX(-50%);
+    z-index: 9; font-size: 19px; font-weight: 900; padding: 8px 24px; display: none;
+    background: rgba(20, 80, 44, 0.94); border: 3px solid #7ae08a; border-radius: 999px; white-space: nowrap;
+  }
+  #help-line {
+    position: absolute; left: 12px; bottom: 112px; z-index: 4;
+    font-size: 13.5px; font-weight: 800; color: #eaf4fb;
+    text-shadow: 1px 1px 0 rgba(7,40,64,0.9), -1px 1px 0 rgba(7,40,64,0.9);
+    line-height: 1.45;
+  }
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<header id="topbar">
+  <div id="game-title">TIDEWHISTLE BAY <span class="sub">FISHING FESTIVAL</span></div>
+  <div class="chip"><span class="dot" id="gold-dot"></span><span id="gold-amount">150</span></div>
+  <div class="chip" id="level-chip">
+    <div id="level-line"><span id="level-label">Level 1 Angler</span><span id="xp-label">0 XP</span></div>
+    <div id="xp-track"><div id="xp-fill"></div></div>
+  </div>
+  <div class="chip" id="mode-chip">Free Day · Cozy</div>
+  <div class="chip" id="clock-chip">Day 1 · 09:00 · Sunny</div>
+</header>
+
+<div id="event-banner">
+  <span id="event-name">☀ GOLDEN HOUR</span>
+  <span id="event-detail">rare fish +18% · 3:42 left</span>
+</div>
+
+<aside class="panel" id="left-panel">
+  <h3>TODAY'S CATCH</h3>
+  <div id="catch-count-row">
+    <div id="catch-count">0</div>
+    <div id="catch-count-label">fish<br>landed</div>
+  </div>
+  <div id="today-line">0.0 kg · worth <b>0 gold</b></div>
+  <div id="combo-line"></div>
+  <h3 style="margin-top:6px">CATCH LOG</h3>
+  <ul id="log-list"></ul>
+</aside>
+
+<aside class="panel" id="right-panel">
+  <h3>NOW FISHING</h3>
+  <div id="spot-name">Sunny Cove</div>
+  <div id="spot-blurb">Warm shallows, friendly perch.</div>
+  <div id="spot-species"></div>
+  <h3 style="margin-top:10px">QUESTS</h3>
+  <div id="quest-mini"></div>
+</aside>
+
+<div id="prompt"></div>
+<div class="panel" id="meter-wrap" style="display:none">
+  <div id="meter-label">CAST POWER</div>
+  <div id="meter-track">
+    <div id="meter-sweet"></div>
+    <div id="meter-danger"></div>
+    <div id="meter-fill"></div>
+    <div id="meter-needle"></div>
+  </div>
+</div>
+
+<div id="catch-card" class="panel">
+  <div id="catch-rarity">RARE CATCH!</div>
+  <div id="catch-name">Lantern Koi</div>
+  <div id="catch-stats">3.42 kg · worth 188 gold · +34 XP</div>
+</div>
+<div id="toast"></div>
+<div id="help-line">SPACE cast / hook / reel · hold &amp; release to fight<br>B shop · L log · M map · Q quests · E events · P pause</div>
+
+<footer id="bottombar">
+  <div id="bottom-row">
+    <div class="gear-chip"><div class="g-label">ROD</div><div class="g-name" id="rod-name">Twig Rod</div><div class="g-stat" id="rod-stat">power 1.0 · cast 12m</div></div>
+    <div class="gear-chip"><div class="g-label">BAIT</div><div class="g-name" id="bait-name">Bread Crumb ×30</div><div class="g-stat" id="bait-stat">bite ×1.0 · rare +0%</div></div>
+    <button id="shop-btn">SHOP<span class="key">B</span></button>
+    <button id="log-btn">LOG<span class="key">L</span></button>
+    <button id="map-btn">MAP<span class="key">M</span></button>
+    <button id="quest-btn">QUESTS<span class="key">Q</span></button>
+    <button id="event-btn">EVENTS<span class="key">E</span></button>
+    <button id="cast-btn">CAST!</button>
+  </div>
+  <div id="footer-counts"></div>
+</footer>
+
+<div id="modal-backdrop"><div class="panel" id="modal"></div></div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
