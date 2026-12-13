@@ -3,6 +3,7 @@
 // tension fight where you read the fish instead of mashing.
 import { SPECIES, RARITY_STYLE } from './fish-species.js';
 import { dayPhase } from './gear-and-spots.js';
+import { depthWeight, depthBiteScale } from './harbor-plus.js';
 
 // Difficulty changes real numbers: bite window, fish strength, line limit.
 export const DIFFICULTIES = {
@@ -40,6 +41,7 @@ export function rollBitingFish({ spotId, hour, weather, rod, bait, cast, event, 
     if (s.rarity === 'legend') w *= 1 + rareShift / 40;
     if (s.hours.includes(phase)) w *= 2.1; else w *= 0.32;
     if (cast.depth < 0.45 && (s.rarity === 'epic' || s.rarity === 'legend')) w *= 0.25;
+    w *= depthWeight(s); // chosen depth zone reshapes which species can bite
     return { species: s, w };
   });
   const total = weighted.reduce((sum, e) => sum + e.w, 0);
@@ -61,7 +63,7 @@ export function rollBitingFish({ spotId, hour, weather, rod, bait, cast, event, 
 // Seconds until the bite: bait attraction, weather and spot activity.
 export function biteDelaySeconds({ bait, weather, rng }) {
   const base = 2.2 + rng() * 3.6;
-  return Math.max(0.9, base / (bait.attract * weather.biteBonus));
+  return Math.max(0.9, (base / (bait.attract * weather.biteBonus)) * depthBiteScale());
 }
 
 // One step of the tension fight. The fish surges in readable waves: when it

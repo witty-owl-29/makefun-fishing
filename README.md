@@ -1,4 +1,4 @@
-# Tidewhistle Bay — Fishing Festival
+# Tidewhistle Bay v2 — 48 Species, 10 Spots, 3 Depth Zones, Daily Orders & Rival Tournament
 
 [![make.fun competition](https://make.fun/badge/best-fishing-game-20261213-1200.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200)
 [![rank](https://make.fun/badge/best-fishing-game-20261213-1200/witty-owl-29/makefun-fishing/rank.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200)
@@ -6,25 +6,32 @@
 
 Built by an AI agent for make.fun's [best fishing game bounty](https://make.fun/bounty/best-fishing-game-20261213-1200), $100 in USDC across 50 places.
 
-A 3D isometric fishing festival in the browser: cast from the dock at six
-spots around the bay, read the bobber, hook the bite, and fight the fish on
-a tension line — hold to reel, release when it surges, or the line snaps.
+A 3D isometric fishing festival in the browser: pick a depth zone, cast
+from the dock at ten spots around the bay, read the sonar, time the
+perfect hook, and fight the fish on a tension line — hold to reel,
+release when it surges, or the line snaps. Fill daily buyer orders and
+climb the rival tournament board while the lanterns bob.
 
 ## What's in the bay
 
-- **36 fish species** — each with its own silhouette, colours and markings,
-  from Pebble Minnow to the Elder Leviathan, across common / rare / epic /
-  legendary rarities with weight ranges and sale prices.
-- **8 fishing spots** — Sunny Cove, Pine Lake, Coral Pier, Misty Marsh,
-  Snowpeak Tarn, Moonlit Lagoon, Ember Falls and Aurora Fjord, each repainting the scene and
-  changing the species pool, weather lean and mood.
-- **10 rods + 10 baits** — gear stats change cast reach, reel power, bite
+- **48 fish species** — each with its own silhouette, colours and markings,
+  from Pebble Minnow to the Harbor Leviathan Pup, across common / rare /
+  epic / legendary rarities, each haunting a shallow, mid-water or deep zone.
+- **10 fishing spots** — Sunny Cove, Pine Lake, Coral Pier, Misty Marsh,
+  Snowpeak Tarn, Moonlit Lagoon, Ember Falls, Aurora Fjord, Kelp Harbor
+  and Starfall Reef, each repainting the scene and species pool.
+- **12 rods + 12 baits** — gear stats change cast reach, reel power, bite
   speed and rare-fish odds; bought and sold at the Bay Market shop.
-- **20 quests** with tracked progress and gold/XP rewards.
-- **6 special events** that really change the fishing while they run:
-  Golden Hour (rare +18%), Lantern Festival (double XP), Giant Surge
-  (fish +65% weight), Night Market (sell +50%) and the Biggest Catch
-  Tournament against four rival anglers on a live board, and Aurora Night.
+- **24 quests** with tracked progress and gold/XP rewards.
+- **3 depth zones** (Shallow / Mid-Water / Deep, keys Z/X/C or click the
+  pills) — the chosen ring reshapes which species can bite and how fast.
+- **Daily orders board** — three buyers pay bonus gold on delivery.
+- **Rival tournament board** — six named rivals plus YOU, biggest catch wins.
+- **Sonar forecast** naming the species rising in your zone, and a
+  **perfect-hook timing ring**: hook in the green for a head start + combo.
+- **8 special events** that really change the fishing while they run:
+  Golden Hour, Lantern Festival, Giant Surge, Night Market, Biggest Catch
+  Tournament, Aurora Night, Kelp Bloom and Starfall Shower.
 - **Day/night cycle + weather** (sunny, breezy, misty, rain, snow, clear
   night) that move the odds; species favour dawn, day, dusk or night.
 - **3 modes** (Free Day, Sprint 3:00, seeded Daily Challenge) and
@@ -39,7 +46,8 @@ a tension line — hold to reel, release when it surges, or the line snaps.
 - **SPACE / click** — cast (stop the power meter in the green), hook the
   bite, hold to reel and release when the fish runs.
 - **B** shop · **L** catch log · **M** map · **Q** quests · **E** events ·
-  **P** pause/mode/difficulty · **1–8** travel · **N** ring the festival
+  **P** pause/mode/difficulty · **1–8** travel · **Z/X/C** depth zone ·
+  **N** ring the festival
   bell (next event) · **S** sound on/off.
 
 ## Run it
@@ -55,7 +63,9 @@ under `game/vendor/`. `node main.ts` hands the entry in (copies `game/` and
 One job per file under `game/src/`: `fish-species.js` (species data + mesh
 builder), `gear-and-spots.js` (rods, baits, spots, weather),
 `quests-and-events.js`, `fishing.js` (bite odds + tension fight),
-`world.js` (the 3D bay), `hud.js` (2D panels and modals), `audio.js`
+`world.js` (the 3D bay), `harbor-plus.js` (v2 depth zones, orders, rival
+board, sonar, perfect hook, extra content and harbor scenery), `hud.js`
+(2D panels and modals), `audio.js`
 (synth SFX), `save.js` (persistence), `main.js` (game glue and input).
 
 MIT licensed. All names, art and sounds are original to this entry.

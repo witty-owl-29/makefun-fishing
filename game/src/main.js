@@ -10,6 +10,7 @@ import { DIFFICULTIES, castQuality, rollBitingFish, biteDelaySeconds, stepFight,
 import { loadSave, storeSave, xpForNextLevel } from './save.js';
 import * as hud from './hud.js';
 import { sfx, startAmbient, setMuted } from './audio.js';
+import { mountHarborPlus, onCatchPlus, perfectHookGrade, setDepthZone, showHookGrade } from './harbor-plus.js';
 
 const params = new URLSearchParams(location.search);
 const SHOT = params.get('shot');
@@ -170,6 +171,8 @@ function hookSet() {
     cast: S.currentCast, event: S.event, rng: S.rng,
   });
   S.fight = newFight(rolled.species, rolled.kg, S.rng);
+  const hook = perfectHookGrade(S);
+  if (hook.perfect) { S.fight.progress = Math.min(0.45, S.fight.progress + 0.22); S.combo += 1; }
   S.phase = 'fight';
   W.bobber.visible = false;
   setHookFish(rolled.species, rolled.kg);
@@ -181,7 +184,7 @@ function hookSet() {
 
 function setHookFish(species, kg) {
   while (W.hookFish.children.length) W.hookFish.remove(W.hookFish.children[0]);
-  const mesh = buildFishMesh(species, fishScaleForWeight(species, kg) * 1.45);
+  const mesh = buildFishMesh(species, fishScaleForWeight(species, kg) * 2.1); // hero fish reads at 300px
   W.hookFish.add(mesh);
   W.hookFish.visible = true;
 }
@@ -212,6 +215,8 @@ function landFish() {
   if (S.event && S.event.id === 'biggest-tournament') {
     S.tournamentBest = Math.max(S.tournamentBest, kg);
   }
+  const orderNotes = onCatchPlus(S, species, kg);
+  if (orderNotes.length) setTimeout(() => hud.showToast(orderNotes[0]), 900);
   gainXp(xp);
   S.phase = 'landed';
   S.landedTimer = 0;
@@ -577,7 +582,7 @@ function applyShotState(shot) {
   S.rng = seededRng(20261213);
   seedDemoStats();
   if (shot === '1') {
-    S.spotId = 'sunny-cove'; S.hour = 10.4; S.weather = 'sunny';
+    S.spotId = 'kelp-harbor'; S.hour = 10.4; S.tournamentBest = 9.84; setDepthZone(1); S.weather = 'sunny';
     S.event = EVENTS[0]; S.eventLeft = 222; S.eventIndex = 0;
     refreshTheme(); refreshHud();
     // landed pose: big koi leaping at the line's end, catch card up
@@ -587,12 +592,12 @@ function applyShotState(shot) {
     W.hookFish.rotation.set(0, -0.55, 0.5);
     W.character.armR.rotation.x = -1.6;
     setLineCurve(W, currentRodTip(), new THREE.Vector3(4.9, 3.45, 2.4), 0.5, 0.55);
-    spawnSplash(W, new THREE.Vector3(3.9, 0.25, 2.4), 30, 1.25);
+    spawnSplash(W, new THREE.Vector3(3.9, 0.25, 2.4), 52, 1.8);
     hud.showCatchCard(species, 3.42, 188, 41, true);
     hud.showPrompt('');
     S.phase = 'shot';
   } else if (shot === '2') {
-    S.spotId = 'coral-pier'; S.hour = 10.3; S.weather = 'breezy';
+    S.spotId = 'coral-pier'; S.hour = 10.3; setDepthZone(2); showHookGrade('★ PERFECT HOOK! ★'); S.weather = 'breezy';
     S.event = EVENTS[4]; S.eventLeft = 341; S.eventIndex = 4;
     S.catchesToday = 31; S.weightToday = 96.8; S.valueToday = 2210; S.combo = 6;
     S.tournamentBest = 9.84;
@@ -616,8 +621,8 @@ function applyShotState(shot) {
     hud.openShop(S, actions);
     S.phase = 'shot';
   } else if (shot === '4') {
-    S.spotId = 'moonlit-lagoon'; S.hour = 21.4; S.weather = 'clear-night';
-    S.event = EVENTS[1]; S.eventLeft = 264; S.eventIndex = 1;
+    S.spotId = 'starfall-reef'; S.hour = 21.4; S.tournamentBest = 11.9; setDepthZone(2); S.weather = 'clear-night';
+    S.event = EVENTS.find((e) => e.id === 'starfall-shower'); S.eventLeft = 264; S.eventIndex = 7;
     S.level = 11;
     refreshTheme(); refreshHud();
     const species = speciesById('crown-koi');
@@ -626,7 +631,7 @@ function applyShotState(shot) {
     W.hookFish.rotation.set(0, -0.5, 0.45);
     W.character.armR.rotation.x = -1.55;
     setLineCurve(W, currentRodTip(), new THREE.Vector3(4.7, 3.05, 2.6), 0.5, 0.5);
-    spawnSplash(W, new THREE.Vector3(3.8, 0.25, 2.6), 26, 1.1);
+    spawnSplash(W, new THREE.Vector3(3.8, 0.25, 2.6), 48, 1.7);
     hud.showCatchCard(species, 5.27, 1159, 132, true);
     hud.showPrompt('');
     S.phase = 'shot';
@@ -634,6 +639,7 @@ function applyShotState(shot) {
 }
 
 // ---------- boot + loop ----------
+mountHarborPlus(W, S);
 if (SHOT) applyShotState(SHOT);
 else {
   refreshTheme();
