@@ -237,7 +237,7 @@ export function openMap(S, actions) {
       `<div class="s-meta">${locked ? `🔒 unlocks at Level ${spot.unlockLevel}` : S.spotId === spot.id ? '● you are here' : 'click to travel'} · ${here.length} species · top: ${best.name}</div></div>`;
   }).join('');
   openModal(`<h2>Fishing Spots of the Bay</h2>` +
-    `<div class="modal-sub">Six spots, each with its own species, weather and mood. Your level: <b style="color:#ffe98a">${S.level}</b></div>` +
+    `<div class="modal-sub">Eight spots, each with its own species, weather and mood. Your level: <b style="color:#ffe98a">${S.level}</b></div>` +
     `<div class="spot-grid">${cards}</div>`);
   $('modal').querySelectorAll('[data-spot]').forEach((card) => {
     card.onclick = () => actions.travelTo(card.dataset.spot);
@@ -279,7 +279,7 @@ export function openEvents(S, actions) {
       entries.map((e, i) => `<div class="board-row ${e.me ? 'me' : ''}"><span>#${i + 1} ${e.name}</span><span>${e.kg.toFixed(2)} kg</span></div>`).join('');
   }
   openModal(`<h2>Festival Events</h2>` +
-    `<div class="modal-sub">Five special events rotate all day — each one really changes the fishing. ` +
+    `<div class="modal-sub">Six special events rotate all day — each one really changes the fishing. ` +
     `${S.event ? `Live now: <b style="color:${S.event.color}">${S.event.name}</b>` : `Next event in ${formatCountdown(S.nextEventIn)}`}</div>` +
     rows + board);
 }
@@ -297,7 +297,7 @@ export function openPause(S, actions) {
       `<button data-difficulty="${d.id}">${S.difficulty === d.id ? 'ACTIVE' : 'SET'}</button></div>`).join('') +
     `</div></div>` +
     `<div class="modal-sub" style="margin-top:12px">Controls: SPACE / click — cast, hook, hold to reel, release when it surges. ` +
-    `B shop · L log · M map · Q quests · E events · 1–6 travel · N next event (festival bell) · S sound ${S.muted ? 'off' : 'on'} · P resume</div>` +
+    `B shop · L log · M map · Q quests · E events · 1–8 travel · N next event (festival bell) · S sound ${S.muted ? 'off' : 'on'} · P resume</div>` +
     `<button id="resume-btn">RESUME FISHING</button> <button id="sound-btn">${S.muted ? 'SOUND: OFF' : 'SOUND: ON'}</button>`);
   $('modal').querySelectorAll('[data-mode]').forEach((b) => b.onclick = () => actions.setMode(b.dataset.mode));
   $('modal').querySelectorAll('[data-difficulty]').forEach((b) => b.onclick = () => actions.setDifficulty(b.dataset.difficulty));

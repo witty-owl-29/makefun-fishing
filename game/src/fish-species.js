@@ -1,4 +1,4 @@
-// fish-species.js — the 28 catchable species of Tidewhistle Bay and the
+// fish-species.js — the 36 catchable species of Tidewhistle Bay and the
 // low-poly mesh builder that gives every species its own silhouette, colours
 // and markings, so a fish on the line looks like the species it is.
 import * as THREE from '../vendor/three.min.js';
@@ -35,6 +35,14 @@ export const SPECIES = [
   { id: 'elder-leviathan', name: 'Elder Leviathan', rarity: 'legend', body: 0x3d6b5a, belly: 0xbfe3d2, fin: 0x24453a, shape: [3.4, 1.15, 0.9], pattern: 'spots', minKg: 15.0, maxKg: 65.0, price: 340, fight: 1.0, xp: 160, spots: ['misty-marsh', 'moonlit-lagoon'], hours: ['night'] },
   { id: 'starwhale-calf', name: 'Starwhale Calf', rarity: 'legend', body: 0x5a6bd6, belly: 0xe6eaff, fin: 0x39459e, shape: [2.9, 1.25, 0.8], pattern: 'glow', minKg: 6.0, maxKg: 30.0, price: 300, fight: 0.9, xp: 145, spots: ['moonlit-lagoon', 'coral-pier'], hours: ['night', 'dawn'] },
   { id: 'thornback-ray', name: 'Thornback Ray', rarity: 'rare', body: 0x7a6a8c, belly: 0xe6ddf2, fin: 0x55466b, shape: [1.7, 0.32, 0.9], pattern: 'spots', minKg: 1.0, maxKg: 9.0, price: 30, fight: 0.62, xp: 20, spots: ['coral-pier', 'misty-marsh'], hours: ['day', 'dusk'] },
+  { id: 'amber-goby', name: 'Amber Goby', rarity: 'common', body: 0xd98a3a, belly: 0xffe3ae, fin: 0xa85f22, shape: [1.15, 0.6, 0.42], pattern: 'spots', minKg: 0.08, maxKg: 0.6, price: 5, fight: 0.16, xp: 3, spots: ['sunny-cove', 'ember-falls'], hours: ['day', 'dusk'] },
+  { id: 'jade-loach', name: 'Jade Loach', rarity: 'rare', body: 0x2e9a6b, belly: 0xc9f2dd, fin: 0x1d6b48, shape: [2.2, 0.5, 0.45], pattern: 'band', minKg: 0.3, maxKg: 2.2, price: 27, fight: 0.5, xp: 17, spots: ['ember-falls', 'misty-marsh'], hours: ['dawn', 'dusk'] },
+  { id: 'sapphire-tang', name: 'Sapphire Tang', rarity: 'rare', body: 0x2a5ad6, belly: 0xbcd4ff, fin: 0xf2d16b, shape: [1.45, 1.0, 0.55], pattern: 'band', minKg: 0.3, maxKg: 1.9, price: 29, fight: 0.48, xp: 18, spots: ['coral-pier', 'aurora-fjord'], hours: ['day'] },
+  { id: 'cinder-carp', name: 'Cinder Carp', rarity: 'rare', body: 0x6b3a2e, belly: 0xd9a87a, fin: 0xe86a1e, shape: [2.0, 0.95, 0.6], pattern: 'spots', minKg: 1.0, maxKg: 7.0, price: 32, fight: 0.64, xp: 21, spots: ['ember-falls'], hours: ['dusk', 'night'] },
+  { id: 'prism-perch', name: 'Prism Perch', rarity: 'epic', body: 0x8a6ae8, belly: 0xe6ddff, fin: 0x4dd6c9, shape: [1.6, 1.0, 0.6], pattern: 'glow', minKg: 0.5, maxKg: 3.6, price: 95, fight: 0.7, xp: 52, spots: ['aurora-fjord', 'moonlit-lagoon'], hours: ['night', 'dawn'] },
+  { id: 'abyss-lanternfish', name: 'Abyss Lanternfish', rarity: 'epic', body: 0x1d2a4d, belly: 0x5a6b9e, fin: 0x10182e, shape: [1.5, 0.9, 0.5], pattern: 'glow', minKg: 0.4, maxKg: 3.0, price: 98, fight: 0.66, xp: 54, spots: ['aurora-fjord', 'moonlit-lagoon'], hours: ['night'] },
+  { id: 'tempest-eel', name: 'Tempest Eel', rarity: 'epic', body: 0x3a7ab5, belly: 0xd6ecff, fin: 0xffe98a, shape: [2.9, 0.45, 0.4], pattern: 'stripes', minKg: 0.8, maxKg: 5.5, price: 105, fight: 0.82, xp: 58, spots: ['ember-falls', 'coral-pier'], hours: ['dusk', 'night'] },
+  { id: 'pearl-moonfish', name: 'Pearl Moonfish', rarity: 'common', body: 0xe8e2f2, belly: 0xffffff, fin: 0xb8a8d9, shape: [1.35, 1.05, 0.45], pattern: 'none', minKg: 0.2, maxKg: 1.5, price: 9, fight: 0.28, xp: 6, spots: ['moonlit-lagoon', 'aurora-fjord'], hours: ['night', 'dawn'] },
 ];
 
 export const RARITY_STYLE = {

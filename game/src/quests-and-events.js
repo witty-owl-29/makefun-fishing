@@ -1,4 +1,4 @@
-// quests-and-events.js — 14 quests with real progress tracking and the 5
+// quests-and-events.js — 20 quests with real progress tracking and the 6
 // special events that rotate through Tidewhistle Bay, each changing the
 // actual odds, prices or rewards while its banner is up.
 
@@ -18,6 +18,12 @@ export const QUESTS = [
   { id: 'q-night-owl', name: 'Night Owl', kind: 'species', speciesId: 'moonfin-tetra', target: 3, rewardGold: 420, rewardXp: 100, blurb: 'Catch 3 Moonfin Tetra.' },
   { id: 'q-legend-hunter', name: 'Legend Hunter', kind: 'legend', target: 1, rewardGold: 1500, rewardXp: 300, blurb: 'Catch a legendary fish.' },
   { id: 'q-century-club', name: 'Century Club', kind: 'catch', target: 100, rewardGold: 2000, rewardXp: 400, blurb: 'Catch 100 fish in total.' },
+  { id: 'q-dawn-patrol', name: 'Dawn Patrol', kind: 'species', speciesId: 'speckled-trout', target: 6, rewardGold: 240, rewardXp: 60, blurb: 'Catch 6 Speckled Trout.' },
+  { id: 'q-big-haul', name: 'Big Haul', kind: 'weight', target: 150, rewardGold: 900, rewardXp: 200, blurb: 'Land 150 kg of fish in total.' },
+  { id: 'q-market-magnate', name: 'Market Magnate', kind: 'sell', target: 3000, rewardGold: 700, rewardXp: 160, blurb: 'Earn 3,000 gold selling fish.' },
+  { id: 'q-bay-explorer', name: 'Bay Explorer', kind: 'spot', target: 6, rewardGold: 800, rewardXp: 190, blurb: 'Catch fish at 6 different spots.' },
+  { id: 'q-unstoppable', name: 'Unstoppable', kind: 'combo', target: 10, rewardGold: 650, rewardXp: 150, blurb: 'Reach a 10-catch combo streak.' },
+  { id: 'q-crown-chaser', name: 'Crown Chaser', kind: 'species', speciesId: 'crown-koi', target: 1, rewardGold: 2500, rewardXp: 450, blurb: 'Catch the legendary Crown Koi.' },
 ];
 
 // Every event is a real modifier read by the spawn, price and XP code.
@@ -37,6 +43,9 @@ export const EVENTS = [
   { id: 'biggest-tournament', name: 'Biggest Catch Tournament', icon: '★', color: '#7ae08a', minutes: 6,
     rareBonus: 6, priceBonus: 0.25, xpBonus: 0.5, weightBonus: 0.25,
     blurb: 'Heaviest fish wins the board. Beat the rival anglers!' },
+  { id: 'aurora-night', name: 'Aurora Night', icon: '✧', color: '#4dd6c9', minutes: 5,
+    rareBonus: 25, priceBonus: 0, xpBonus: 0.5, weightBonus: 0.1,
+    blurb: 'Green fire overhead: legendary odds surge, XP +50%.' },
 ];
 
 export function eventById(id) { return EVENTS.find((e) => e.id === id) || null; }

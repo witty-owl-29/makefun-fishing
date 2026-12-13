@@ -12,19 +12,19 @@ a tension line — hold to reel, release when it surges, or the line snaps.
 
 ## What's in the bay
 
-- **28 fish species** — each with its own silhouette, colours and markings,
+- **36 fish species** — each with its own silhouette, colours and markings,
   from Pebble Minnow to the Elder Leviathan, across common / rare / epic /
   legendary rarities with weight ranges and sale prices.
-- **6 fishing spots** — Sunny Cove, Pine Lake, Coral Pier, Misty Marsh,
-  Snowpeak Tarn and the Moonlit Lagoon, each repainting the scene and
+- **8 fishing spots** — Sunny Cove, Pine Lake, Coral Pier, Misty Marsh,
+  Snowpeak Tarn, Moonlit Lagoon, Ember Falls and Aurora Fjord, each repainting the scene and
   changing the species pool, weather lean and mood.
-- **8 rods + 8 baits** — gear stats change cast reach, reel power, bite
+- **10 rods + 10 baits** — gear stats change cast reach, reel power, bite
   speed and rare-fish odds; bought and sold at the Bay Market shop.
-- **14 quests** with tracked progress and gold/XP rewards.
-- **5 special events** that really change the fishing while they run:
+- **20 quests** with tracked progress and gold/XP rewards.
+- **6 special events** that really change the fishing while they run:
   Golden Hour (rare +18%), Lantern Festival (double XP), Giant Surge
   (fish +65% weight), Night Market (sell +50%) and the Biggest Catch
-  Tournament against four rival anglers on a live board.
+  Tournament against four rival anglers on a live board, and Aurora Night.
 - **Day/night cycle + weather** (sunny, breezy, misty, rain, snow, clear
   night) that move the odds; species favour dawn, day, dusk or night.
 - **3 modes** (Free Day, Sprint 3:00, seeded Daily Challenge) and
@@ -39,7 +39,7 @@ a tension line — hold to reel, release when it surges, or the line snaps.
 - **SPACE / click** — cast (stop the power meter in the green), hook the
   bite, hold to reel and release when the fish runs.
 - **B** shop · **L** catch log · **M** map · **Q** quests · **E** events ·
-  **P** pause/mode/difficulty · **1–6** travel · **N** ring the festival
+  **P** pause/mode/difficulty · **1–8** travel · **N** ring the festival
   bell (next event) · **S** sound on/off.
 
 ## Run it

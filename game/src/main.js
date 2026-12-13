@@ -391,7 +391,7 @@ window.addEventListener('keydown', (e) => {
   }
   else if (key === 'n') ringFestivalBell();
   else if (key === 's') actions.toggleSound();
-  else if (key >= '1' && key <= '6') actions.travelTo(SPOTS[Number(key) - 1].id);
+  else if (key >= '1' && key <= '8') actions.travelTo(SPOTS[Number(key) - 1].id);
 });
 window.addEventListener('keyup', (e) => { if (e.code === 'Space') releaseAction(); });
 canvas.addEventListener('mousedown', pressAction);
