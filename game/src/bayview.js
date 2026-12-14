@@ -292,7 +292,7 @@ export function drawBay(canvas, view) {
   const hour = view.hour ?? 10.4;
   const night = hour >= 19.5 || hour < 5.5;
   const dusk = !night && (hour >= 17 || hour < 7);
-  const SURF = 452;
+  const SURF = 488; // surface sits BELOW the dock deck (dockTop 466)
 
   // ---- sky ----
   const skyStops = night
@@ -398,20 +398,36 @@ export function drawBay(canvas, view) {
     g.fill();
   }
 
+  // sailboat + birds for depth on the far water
+  g.fillStyle = '#8a4b2a';
+  g.beginPath(); g.moveTo(1028, 430); g.lineTo(1096, 430); g.lineTo(1082, 446); g.lineTo(1042, 446); g.closePath(); g.fill();
+  g.strokeStyle = '#5b3a22'; g.lineWidth = 3;
+  g.beginPath(); g.moveTo(1062, 430); g.lineTo(1062, 376); g.stroke();
+  g.fillStyle = night ? '#c9d6ee' : '#ffffff';
+  g.beginPath(); g.moveTo(1066, 380); g.lineTo(1066, 426); g.lineTo(1094, 426); g.closePath(); g.fill();
+  g.fillStyle = night ? '#9fb6d9' : '#ffe9a8';
+  g.beginPath(); g.moveTo(1058, 386); g.lineTo(1058, 426); g.lineTo(1036, 426); g.closePath(); g.fill();
+  g.strokeStyle = night ? 'rgba(200,220,255,0.8)' : 'rgba(40,80,120,0.75)';
+  g.lineWidth = 2.6; g.lineCap = 'round';
+  for (const [bx, by, bs] of [[520,150,1],[586,128,0.8],[452,178,0.7],[760,110,0.9]]) {
+    g.beginPath(); g.arc(bx-11*bs, by, 11*bs, Math.PI*1.15, Math.PI*1.85); g.stroke();
+    g.beginPath(); g.arc(bx+11*bs, by, 11*bs, Math.PI*1.15, Math.PI*1.85); g.stroke();
+  }
+
   // ---- surface water ----
   const surfStops = night
     ? [[0, '#2a4d8f'], [1, '#1d6f8e']]
     : dusk
       ? [[0, '#e88ca0'], [0.35, '#5a8fc7'], [1, '#1d8fb8']]
       : [[0, '#7fd4f7'], [0.3, '#29a7e0'], [1, '#0f7fc4']];
-  g.fillStyle = grad(g, 0, 372, 0, SURF + 6, surfStops);
-  g.fillRect(0, 372, 1280, SURF - 366);
+  g.fillStyle = grad(g, 0, 404, 0, SURF + 6, surfStops);
+  g.fillRect(0, 404, 1280, SURF - 398);
   // sparkle dashes on the surface
   g.strokeStyle = night ? 'rgba(200,225,255,0.5)' : 'rgba(255,255,255,0.75)';
   g.lineCap = 'round';
   for (let i = 0; i < 46; i++) {
     const sx = 240 + ((i * 211) % 1000);
-    const sy = 386 + ((i * 53) % 58);
+    const sy = 416 + ((i * 53) % 62);
     g.lineWidth = 2 + (i % 3);
     g.beginPath();
     g.moveTo(sx, sy);
@@ -522,7 +538,7 @@ export function drawBay(canvas, view) {
   }
 
   // ---- dock, left foreground: a solid deck the angler sits on ----
-  const dockTop = 512;
+  const dockTop = 466; // angler raised a little, water lowered a little
   // deck top face, sloping gently up toward the water edge
   g.fillStyle = grad(g, 0, dockTop - 14, 0, dockTop + 74, [[0, '#c08a4e'], [1, '#96622f']]);
   g.beginPath();
@@ -564,6 +580,14 @@ export function drawBay(canvas, view) {
     g.fillStyle = '#7d5129';
     g.fillRect(px, py, 8, 150);
     blob(g, px + 11, py, 13, 6, '#96622f');
+  }
+  // foreground reeds framing the dock edge
+  g.strokeStyle = night ? '#1d6e52' : '#2e8f5b'; g.lineCap = 'round';
+  for (let i = 0; i < 9; i++) {
+    const rx = 492 + i * 13; const rh = 44 + ((i * 29) % 34);
+    g.lineWidth = 4.5;
+    g.beginPath(); g.moveTo(rx, SURF + 26);
+    g.quadraticCurveTo(rx - 7, SURF + 26 - rh * 0.6, rx + 4, SURF + 26 - rh); g.stroke();
   }
   // rope coil + bucket on the deck
   g.strokeStyle = '#c9a86a';
@@ -628,8 +652,8 @@ export function drawBay(canvas, view) {
   blob(g, handX + 6, handY + 20, 11, 11, '#33475e');
   blob(g, handX + 6, handY + 20, 6, 6, '#ffd23e');
   // the line: one straight vertical drop from tip to fish mouth
-  const bobY = SURF - 34;
-  const fishY = view.hooked ? 566 : 592;
+  const bobY = SURF - 18;
+  const fishY = view.hooked ? 584 : 610;
   g.strokeStyle = 'rgba(255,255,255,0.95)';
   g.lineWidth = 2.4;
   g.beginPath();

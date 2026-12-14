@@ -1,4 +1,4 @@
-# Tidewhistle Bay v4 — Split-Water Bay View, 54 Species, 11 Spots, Sonar Wager & Trophy Wall
+# Read the sonar, wager on the depth, land the leviathan: 54 species, 11 spots, 14 rods, 28 quests, 10 events
 
 [![make.fun competition](https://make.fun/badge/best-fishing-game-20261213-1200.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200)
 [![rank](https://make.fun/badge/best-fishing-game-20261213-1200/witty-owl-29/makefun-fishing/rank.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200)
