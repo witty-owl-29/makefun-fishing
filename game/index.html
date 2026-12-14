@@ -61,23 +61,28 @@
   #event-name { font-size: 23px; font-weight: 900; letter-spacing: 1px; color: #fff6e0; text-shadow: 1px 2px 0 rgba(90,50,0,0.8); }
   #event-detail { font-size: 14.5px; font-weight: 700; color: #ffe9a3; }
   /* ---------- side panels ---------- */
-  #left-panel { position: absolute; left: 12px; top: 118px; width: 264px; z-index: 4; }
-  #right-panel { position: absolute; right: 12px; top: 118px; width: 264px; z-index: 4; }
+  #left-panel { position: absolute; left: 10px; top: 104px; width: 198px; z-index: 4; padding: 8px 12px; }
+  #right-panel { position: absolute; right: 10px; top: 104px; width: 198px; z-index: 4; padding: 8px 12px; }
+  #spot-blurb, .quest-blurb { display: none; }
+  #log-list li:nth-child(n+5) { display: none; }
+  #quest-mini .quest-row:nth-child(n+3) { display: none; }
   .panel h3 {
     font-size: 15px; letter-spacing: 2.5px; color: #9fe8ff;
     border-bottom: 2px solid rgba(159, 232, 255, 0.35); padding-bottom: 4px; margin-bottom: 7px;
   }
   #catch-count-row { display: flex; align-items: baseline; gap: 10px; }
-  #catch-count { font-size: 58px; font-weight: 900; line-height: 0.95; color: #ffe98a; text-shadow: 2px 3px 0 rgba(122,74,18,0.9); }
-  #catch-count-label { font-size: 16px; font-weight: 800; line-height: 1.15; }
-  #today-line { font-size: 15.5px; font-weight: 800; margin: 4px 0 8px; white-space: nowrap; }
+  #catch-count { font-size: 76px; font-weight: 900; line-height: 0.95; color: #ffe98a; text-shadow: 2px 3px 0 rgba(122,74,18,0.9); }
+  #catch-count-label { font-size: 17px; font-weight: 900; line-height: 1.15; }
+  #today-line { font-size: 16px; font-weight: 900; margin: 4px 0 8px; white-space: nowrap; }
   #today-line b { color: #7ae08a; }
   #combo-line { font-size: 14px; white-space: nowrap; font-weight: 800; color: #ffab7a; min-height: 20px; }
-  #log-list { list-style: none; font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+  #log-list { list-style: none; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  #today-line, #combo-line { font-size: 13.5px; }
+  #log-list .log-val { min-width: 40px; }
   #log-list li { display: flex; align-items: center; gap: 7px; padding: 2.5px 0; border-bottom: 1px dashed rgba(255,246,224,0.18); }
   #log-list .fish-dot { width: 13px; height: 13px; border-radius: 50% 50% 50% 4px; flex: none; border: 1.5px solid rgba(0,0,0,0.35); }
   #log-list .log-kg { margin-left: auto; color: #9fe8ff; }
-  #log-list .log-val { color: #ffe98a; min-width: 52px; text-align: right; }
+  #log-list .log-val { color: #ffe98a; min-width: 40px; text-align: right; }
   .quest-row { margin-bottom: 8px; }
   .quest-name { font-size: 15.5px; font-weight: 900; display: flex; justify-content: space-between; }
   .quest-name .q-prog { color: #7ae08a; }
@@ -100,8 +105,8 @@
   }
   #prompt .accent { color: #ffe98a; }
   #meter-wrap {
-    position: absolute; left: 50%; bottom: 118px; transform: translateX(-50%);
-    width: 470px; z-index: 6; padding: 8px 16px 10px; text-align: center;
+    position: absolute; left: 50%; bottom: 196px; transform: translateX(-50%);
+    width: 520px; z-index: 6; padding: 8px 16px 10px; text-align: center;
   }
   #meter-label { font-size: 15px; font-weight: 900; letter-spacing: 2px; color: #9fe8ff; }
   #meter-track {
@@ -142,7 +147,7 @@
     text-shadow: 1px 2px 0 rgba(122,50,0,0.8);
   }
   #footer-counts {
-    text-align: center; font-size: 14.5px; font-weight: 800; letter-spacing: 0.6px;
+    text-align: center; font-size: 16.5px; font-weight: 900; letter-spacing: 0.6px;
     color: #ffe9a3; padding-top: 5px;
   }
   #footer-counts .sep { color: #4db2ff; padding: 0 5px; }
@@ -151,20 +156,24 @@
     position: absolute; inset: 0; z-index: 10; display: none;
     background: rgba(4, 20, 34, 0.45); align-items: center; justify-content: center;
   }
-  #modal { width: 880px; max-height: 716px; overflow: hidden; padding: 14px 22px; }
+  #modal { width: 880px; max-height: 772px; overflow: hidden; padding: 10px 22px; }
+  .shop-item button { padding: 3px 12px; }
   #modal h2 { font-family: Georgia, serif; font-size: 30px; color: #ffe98a; margin-bottom: 4px; }
   #modal .modal-sub { font-size: 15px; font-weight: 700; color: #cfe4f2; margin-bottom: 12px; }
   .shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 22px; }
   .shop-col h4 { font-size: 16px; letter-spacing: 2px; color: #9fe8ff; margin-bottom: 6px; }
   .shop-item {
-    display: flex; align-items: center; gap: 9px; padding: 3.5px 9px; margin-bottom: 4px;
+    display: flex; align-items: center; gap: 9px; padding: 2px 9px; margin-bottom: 3px;
     background: rgba(255,246,224,0.08); border: 2px solid rgba(255,246,224,0.22); border-radius: 11px;
   }
   .shop-item.equipped { border-color: #7ae08a; background: rgba(122,224,138,0.16); }
   .shop-item .swatch { width: 20px; height: 20px; border-radius: 6px; flex: none; border: 2px solid rgba(0,0,0,0.4); }
   .shop-item .si-main { line-height: 1.12; }
-  .shop-item .si-name { font-size: 15.5px; font-weight: 900; }
-  .shop-item .si-stat { font-size: 12px; font-weight: 700; color: #cfe4f2; }
+  .shop-item .si-name { font-size: 14px; font-weight: 900; }
+  .shop-item .si-stat { font-size: 11px; font-weight: 700; color: #cfe4f2; }
+  #log-list { font-size: 12px; }
+  #log-list .log-kg { display: none; }
+  #combo-line { font-size: 12.5px; }
   .shop-item button { margin-left: auto; padding: 5px 13px; font-size: 14px; flex: none; }
   .collection-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
   .collection-cell {
@@ -189,19 +198,20 @@
   .board-row.me { color: #ffe98a; background: rgba(255,233,138,0.14); border-radius: 8px; }
   /* ---------- catch card + toast ---------- */
   #catch-card {
-    position: absolute; left: 50%; top: 166px; transform: translateX(-50%) scale(0.9);
+    position: absolute; left: 50%; top: 150px; transform: translateX(-50%) scale(0.9);
     z-index: 8; text-align: center; padding: 9px 34px 11px; display: none;
     border-width: 4px;
   }
-  #catch-rarity { font-size: 16px; font-weight: 900; letter-spacing: 4px; }
-  #catch-name { font-family: Georgia, serif; font-size: 34px; font-weight: 900; color: #ffffff; text-shadow: 2px 3px 0 rgba(7,40,64,0.85); }
-  #catch-stats { font-size: 19px; font-weight: 900; color: #ffe98a; }
+  #catch-rarity { font-size: 18px; font-weight: 900; letter-spacing: 4px; }
+  #catch-name { font-family: Georgia, serif; font-size: 42px; font-weight: 900; color: #ffffff; text-shadow: 2px 3px 0 rgba(7,40,64,0.85); }
+  #catch-stats { font-size: 22px; font-weight: 900; color: #ffe98a; }
   #toast {
     position: absolute; left: 50%; top: 122px; transform: translateX(-50%);
     z-index: 9; font-size: 19px; font-weight: 900; padding: 8px 24px; display: none;
     background: rgba(20, 80, 44, 0.94); border: 3px solid #7ae08a; border-radius: 999px; white-space: nowrap;
   }
   #help-line {
+    display: none;
     position: absolute; left: 12px; bottom: 112px; z-index: 4;
     font-size: 13.5px; font-weight: 800; color: #eaf4fb;
     text-shadow: 1px 1px 0 rgba(7,40,64,0.9), -1px 1px 0 rgba(7,40,64,0.9);

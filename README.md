@@ -1,4 +1,4 @@
-# Tidewhistle Bay v2 — 48 Species, 10 Spots, 3 Depth Zones, Daily Orders & Rival Tournament
+# Tidewhistle Bay v3 — 54 Species, 11 Spots, Sonar Wager, Trophy Wall & Trophy Tide
 
 [![make.fun competition](https://make.fun/badge/best-fishing-game-20261213-1200.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200)
 [![rank](https://make.fun/badge/best-fishing-game-20261213-1200/witty-owl-29/makefun-fishing/rank.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200)
@@ -14,24 +14,29 @@ climb the rival tournament board while the lanterns bob.
 
 ## What's in the bay
 
-- **48 fish species** — each with its own silhouette, colours and markings,
-  from Pebble Minnow to the Harbor Leviathan Pup, across common / rare /
+- **54 fish species** — each with its own silhouette, colours and markings,
+  from Pebble Minnow to the Aurora Leviathan, across common / rare /
   epic / legendary rarities, each haunting a shallow, mid-water or deep zone.
-- **10 fishing spots** — Sunny Cove, Pine Lake, Coral Pier, Misty Marsh,
-  Snowpeak Tarn, Moonlit Lagoon, Ember Falls, Aurora Fjord, Kelp Harbor
-  and Starfall Reef, each repainting the scene and species pool.
-- **12 rods + 12 baits** — gear stats change cast reach, reel power, bite
+- **11 fishing spots** — Sunny Cove, Pine Lake, Coral Pier, Misty Marsh,
+  Snowpeak Tarn, Moonlit Lagoon, Ember Falls, Aurora Fjord, Kelp Harbor,
+  Starfall Reef and Trophy Tide Cove, each repainting the scene and pool.
+- **14 rods + 14 baits** — gear stats change cast reach, reel power, bite
   speed and rare-fish odds; bought and sold at the Bay Market shop.
-- **24 quests** with tracked progress and gold/XP rewards.
+- **28 quests** with tracked progress and gold/XP rewards.
+- **Sonar Wager** (key Y) — stake 50 gold that your next catch is
+  rare-or-better from the depth zone you call; pays x3 / x6 / x12.
+- **Trophy Wall** (key T) — your biggest fish of every rarity, medalled,
+  with your wager win/loss record.
 - **3 depth zones** (Shallow / Mid-Water / Deep, keys Z/X/C or click the
   pills) — the chosen ring reshapes which species can bite and how fast.
 - **Daily orders board** — three buyers pay bonus gold on delivery.
 - **Rival tournament board** — six named rivals plus YOU, biggest catch wins.
 - **Sonar forecast** naming the species rising in your zone, and a
   **perfect-hook timing ring**: hook in the green for a head start + combo.
-- **8 special events** that really change the fishing while they run:
+- **10 special events** that really change the fishing while they run:
   Golden Hour, Lantern Festival, Giant Surge, Night Market, Biggest Catch
-  Tournament, Aurora Night, Kelp Bloom and Starfall Shower.
+  Tournament, Aurora Night, Kelp Bloom, Starfall Shower, Trophy Tide
+  (rare +20%, weight +25%, prices +30%) and Comet Rain.
 - **Day/night cycle + weather** (sunny, breezy, misty, rain, snow, clear
   night) that move the odds; species favour dawn, day, dusk or night.
 - **3 modes** (Free Day, Sprint 3:00, seeded Daily Challenge) and

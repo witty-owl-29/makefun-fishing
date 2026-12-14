@@ -3,14 +3,15 @@
 // and the deterministic screenshot states used for the entry images.
 import * as THREE from '../vendor/three.min.js';
 import { createWorld, updateWorld, resizeWorld, applySpotTheme, setWeatherFx, setLineCurve, hideLine, spawnSplash, spawnRipple } from './world.js';
-import { buildFishMesh, fishScaleForWeight, speciesById, RARITY_STYLE } from './fish-species.js';
+import { buildFishMesh, fishScaleForWeight, speciesById, SPECIES, RARITY_STYLE } from './fish-species.js';
 import { RODS, BAITS, SPOTS, rodById, baitById, spotById, weatherById, dayPhase } from './gear-and-spots.js';
 import { QUESTS, EVENTS, TOURNAMENT_RIVALS, questProgress } from './quests-and-events.js';
 import { DIFFICULTIES, castQuality, rollBitingFish, biteDelaySeconds, stepFight, newFight, fishValue, xpForCatch, seededRng, dailySeed } from './fishing.js';
 import { loadSave, storeSave, xpForNextLevel } from './save.js';
 import * as hud from './hud.js';
 import { sfx, startAmbient, setMuted } from './audio.js';
-import { mountHarborPlus, onCatchPlus, perfectHookGrade, setDepthZone, showHookGrade } from './harbor-plus.js';
+import { mountHarborPlus, onCatchPlus, perfectHookGrade, setDepthZone, getDepthZone, showHookGrade } from './harbor-plus.js';
+import { mountTrophyTide, onCatchTrophy, placeWager, wagerSnapshot, openTrophyWall, trophyWallRows, seedWagerDemo } from './trophy-tide.js';
 
 const params = new URLSearchParams(location.search);
 const SHOT = params.get('shot');
@@ -184,7 +185,7 @@ function hookSet() {
 
 function setHookFish(species, kg) {
   while (W.hookFish.children.length) W.hookFish.remove(W.hookFish.children[0]);
-  const mesh = buildFishMesh(species, fishScaleForWeight(species, kg) * 2.1); // hero fish reads at 300px
+  const mesh = buildFishMesh(species, fishScaleForWeight(species, kg) * 2.65); // v3 hero fish: leaps big, reads at 300px
   W.hookFish.add(mesh);
   W.hookFish.visible = true;
 }
@@ -216,7 +217,9 @@ function landFish() {
     S.tournamentBest = Math.max(S.tournamentBest, kg);
   }
   const orderNotes = onCatchPlus(S, species, kg);
-  if (orderNotes.length) setTimeout(() => hud.showToast(orderNotes[0]), 900);
+  const trophyNotes = onCatchTrophy(S, species, kg);
+  if (trophyNotes.length) setTimeout(() => hud.showToast(trophyNotes[0], 4600), 900);
+  else if (orderNotes.length) setTimeout(() => hud.showToast(orderNotes[0]), 900);
   gainXp(xp);
   S.phase = 'landed';
   S.landedTimer = 0;
@@ -394,6 +397,11 @@ window.addEventListener('keydown', (e) => {
     if (hud.modalOpen()) { hud.closeModal(); S.paused = false; }
     else { S.paused = true; hud.openPause(S, actions); }
   }
+  else if (key === 't') hud.modalOpen() ? hud.closeModal() : openTrophyWall(S);
+  else if (key === 'y') {
+    if (placeWager(S, getDepthZone().id, 50)) { hud.showToast(`Sonar Wager: 50 gold on a rare ${getDepthZone().label} catch — pays x3/x6/x12!`); refreshHud(); }
+    else hud.showToast(wagerSnapshot().active ? 'A Sonar Wager is already riding on your next catch.' : 'Not enough gold for a 50g Sonar Wager.');
+  }
   else if (key === 'n') ringFestivalBell();
   else if (key === 's') actions.toggleSound();
   else if (key >= '1' && key <= '8') actions.travelTo(SPOTS[Number(key) - 1].id);
@@ -559,8 +567,8 @@ function seedDemoStats() {
   S.rodId = 'glass-rod'; S.ownedRods = ['twig-rod', 'bamboo-rod', 'pine-rod', 'glass-rod'];
   S.baitId = 'shrimp-bit';
   S.baitStock = { 'bread-crumb': 12, 'garden-worm': 18, 'corn-kernel': 9, 'shrimp-bit': 24, 'glow-grub': 7 };
-  S.catchesToday = 23; S.weightToday = 61.4; S.valueToday = 1486; S.combo = 5;
-  const demoLog = [['sunperch', 1.12], ['coral-snapper', 2.64], ['striped-basslet', 3.81], ['golden-tench', 2.47], ['ember-salmon', 4.92], ['lantern-koi', 3.42]];
+  S.catchesToday = 37; S.weightToday = 98.6; S.valueToday = 2418; S.combo = 7;
+  const demoLog = [['coral-snapper', 2.64], ['rainbow-betta', 1.42], ['emerald-gar', 4.18], ['scarlet-arowana', 5.06], ['lantern-koi', 3.42], ['gilded-sunfish', 6.84]];
   S.log = demoLog.map(([id, kg]) => ({ species: speciesById(id), kg, value: fishValue(speciesById(id), kg, null) }));
   S.basket = S.log.map((e) => ({ species: e.species, kg: e.kg }));
   const st = S.stats;
@@ -582,33 +590,38 @@ function applyShotState(shot) {
   S.rng = seededRng(20261213);
   seedDemoStats();
   if (shot === '1') {
-    S.spotId = 'kelp-harbor'; S.hour = 10.4; S.tournamentBest = 9.84; setDepthZone(1); S.weather = 'sunny';
-    S.event = EVENTS[0]; S.eventLeft = 222; S.eventIndex = 0;
+    S.spotId = 'trophy-tide-cove'; S.hour = 10.4; S.tournamentBest = 11.9; setDepthZone(1); S.weather = 'sunny';
+    S.event = EVENTS.find((e) => e.id === 'trophy-tide'); S.eventLeft = 342; S.eventIndex = 8;
+    S.rodId = 'trophy-tide-rod'; S.ownedRods.push('trophy-tide-rod');
+    S.baitId = 'sun-shrimp'; S.baitStock['sun-shrimp'] = 18;
+    seedWagerDemo(S);
     refreshTheme(); refreshHud();
-    // landed pose: big koi leaping at the line's end, catch card up
-    const species = speciesById('lantern-koi');
-    setHookFish(species, 3.42);
-    W.hookFish.position.set(3.9, 3.1, 2.4);
-    W.hookFish.rotation.set(0, -0.55, 0.5);
-    W.character.armR.rotation.x = -1.6;
-    setLineCurve(W, currentRodTip(), new THREE.Vector3(4.9, 3.45, 2.4), 0.5, 0.55);
-    spawnSplash(W, new THREE.Vector3(3.9, 0.25, 2.4), 52, 1.8);
-    hud.showCatchCard(species, 3.42, 188, 41, true);
+    // v3 cover: giant orange sunfish leaping clear of wide bright water,
+    // taut line from the rod tip straight to its mouth, catch card above
+    const species = speciesById('gilded-sunfish');
+    setHookFish(species, 6.84);
+    W.hookFish.position.set(2.6, 3.4, 2.2);
+    W.hookFish.rotation.set(0, -0.45, 0.42);
+    W.character.armR.rotation.x = -1.65;
+    setLineCurve(W, currentRodTip(), new THREE.Vector3(4.1, 3.85, 2.2), 0.5, 0.95);
+    spawnSplash(W, new THREE.Vector3(2.6, 0.25, 2.2), 64, 2.2);
+    hud.showCatchCard(species, 6.84, 373, 92, true);
     hud.showPrompt('');
     S.phase = 'shot';
   } else if (shot === '2') {
     S.spotId = 'coral-pier'; S.hour = 10.3; setDepthZone(2); showHookGrade('★ PERFECT HOOK! ★'); S.weather = 'breezy';
     S.event = EVENTS[4]; S.eventLeft = 341; S.eventIndex = 4;
-    S.catchesToday = 31; S.weightToday = 96.8; S.valueToday = 2210; S.combo = 6;
-    S.tournamentBest = 9.84;
+    S.catchesToday = 38; S.weightToday = 104.2; S.valueToday = 2791; S.combo = 8;
+    S.tournamentBest = 11.9;
+    seedWagerDemo(S);
     refreshTheme(); refreshHud();
-    const species = speciesById('swordbill');
-    setHookFish(species, 9.84);
-    W.hookFish.position.set(5.2, 2.1, 1.4);
-    W.hookFish.rotation.set(0, -0.7, -0.35);
+    const species = speciesById('scarlet-arowana');
+    setHookFish(species, 6.42);
+    W.hookFish.position.set(3.4, 2.5, 1.6);
+    W.hookFish.rotation.set(0, -0.65, -0.4);
     W.character.armR.rotation.x = -1.25;
-    setLineCurve(W, currentRodTip(), new THREE.Vector3(6.6, 2.4, 1.4), 0.4, 0.92);
-    spawnSplash(W, new THREE.Vector3(5.2, 0.25, 1.4), 34, 1.4);
+    setLineCurve(W, currentRodTip(), new THREE.Vector3(4.9, 2.85, 1.6), 0.4, 0.97);
+    spawnSplash(W, new THREE.Vector3(3.4, 0.25, 1.6), 52, 1.9);
     hud.showMeter('⚠ IT IS RUNNING — RELEASE!', 0.86, null, 0.8);
     hud.showPrompt('<span class="accent">It\'s running — RELEASE</span> or the line snaps!');
     S.phase = 'shot';
@@ -625,14 +638,15 @@ function applyShotState(shot) {
     S.event = EVENTS.find((e) => e.id === 'starfall-shower'); S.eventLeft = 264; S.eventIndex = 7;
     S.level = 11;
     refreshTheme(); refreshHud();
-    const species = speciesById('crown-koi');
-    setHookFish(species, 5.27);
-    W.hookFish.position.set(3.8, 2.7, 2.6);
+    seedWagerDemo(S);
+    const species = speciesById('aurora-leviathan');
+    setHookFish(species, 17.8);
+    W.hookFish.position.set(2.8, 3.2, 2.4);
     W.hookFish.rotation.set(0, -0.5, 0.45);
-    W.character.armR.rotation.x = -1.55;
-    setLineCurve(W, currentRodTip(), new THREE.Vector3(4.7, 3.05, 2.6), 0.5, 0.5);
-    spawnSplash(W, new THREE.Vector3(3.8, 0.25, 2.6), 48, 1.7);
-    hud.showCatchCard(species, 5.27, 1159, 132, true);
+    W.character.armR.rotation.x = -1.6;
+    setLineCurve(W, currentRodTip(), new THREE.Vector3(4.5, 3.7, 2.4), 0.5, 0.9);
+    spawnSplash(W, new THREE.Vector3(2.8, 0.25, 2.4), 64, 2.2);
+    hud.showCatchCard(species, 17.8, 2084, 336, true);
     hud.showPrompt('');
     S.phase = 'shot';
   }
@@ -640,6 +654,9 @@ function applyShotState(shot) {
 
 // ---------- boot + loop ----------
 mountHarborPlus(W, S);
+mountTrophyTide(S, { wager: () => {
+  if (placeWager(S, getDepthZone().id, 50)) { hud.showToast(`Sonar Wager: 50 gold on a rare ${getDepthZone().label} catch!`); refreshHud(); }
+} });
 if (SHOT) applyShotState(SHOT);
 else {
   refreshTheme();
@@ -670,6 +687,11 @@ window.__game = {
   setReeling(v) { S.reeling = v; },
   pressAction, releaseAction,
   startEventById(id) { const e = EVENTS.find((ev) => ev.id === id); if (e) startEvent(e); return !!e; },
+  placeWager(zone, stake) { const ok = placeWager(S, zone, stake); refreshHud(); return ok; },
+  wager: wagerSnapshot,
+  openTrophyWall() { openTrophyWall(S); },
+  trophyWall: () => trophyWallRows(S),
+  counts: () => ({ species: SPECIES.length, spots: SPOTS.length, rods: RODS.length, baits: BAITS.length, quests: QUESTS.length, events: EVENTS.length }),
   setHour(h) { S.hour = h; refreshTheme(); refreshHud(); },
   snapshot() {
     return {
