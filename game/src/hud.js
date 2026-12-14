@@ -54,7 +54,7 @@ function formatCountdown(seconds) {
 export function renderCatchPanel(S) {
   $('catch-count').textContent = S.catchesToday;
   $('today-line').innerHTML = `${S.weightToday.toFixed(1)} kg · worth <b>${fmt(S.valueToday)} gold</b>`;
-  $('combo-line').textContent = S.combo >= 2 ? `🔥 COMBO ×${S.combo} — XP bonus +${Math.min(S.combo, 10) * 6}%` : '';
+  $('combo-line').textContent = S.combo >= 2 ? `🔥 COMBO ×${S.combo} · XP +${Math.min(S.combo, 10) * 6}%` : '';
   const list = $('log-list');
   list.innerHTML = '';
   const recent = S.log.slice(-6).reverse();

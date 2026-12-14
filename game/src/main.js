@@ -12,6 +12,7 @@ import * as hud from './hud.js';
 import { sfx, startAmbient, setMuted } from './audio.js';
 import { mountHarborPlus, onCatchPlus, perfectHookGrade, setDepthZone, getDepthZone, showHookGrade } from './harbor-plus.js';
 import { mountTrophyTide, onCatchTrophy, placeWager, wagerSnapshot, openTrophyWall, trophyWallRows, seedWagerDemo } from './trophy-tide.js';
+import { drawBay } from './bayview.js';
 
 const params = new URLSearchParams(location.search);
 const SHOT = params.get('shot');
@@ -36,6 +37,7 @@ S.stats.peakGold = Math.max(S.stats.peakGold, S.gold);
 setMuted(S.muted);
 
 const canvas = document.getElementById('scene');
+const bayCanvas = document.getElementById('bay');
 const W = createWorld(canvas);
 
 function fitCanvas() {
@@ -676,6 +678,8 @@ function frame(now) {
     updateWorld(W, dt * 0.25);
   }
   W.renderer.render(W.scene, W.camera);
+  const seaSpot = ['coral-pier', 'starfall-reef', 'moonlit-lagoon', 'aurora-fjord', 'kelp-harbor'].includes(S.spotId);
+  drawBay(bayCanvas, { hour: S.hour, hooked: S.phase === 'fight' || S.phase === 'shot', sea: seaSpot });
   if (!window.__READY) window.__READY = true;
 }
 requestAnimationFrame(frame);

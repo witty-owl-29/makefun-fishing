@@ -1,4 +1,4 @@
-# Tidewhistle Bay v3 — 54 Species, 11 Spots, Sonar Wager, Trophy Wall & Trophy Tide
+# Tidewhistle Bay v4 — Split-Water Bay View, 54 Species, 11 Spots, Sonar Wager & Trophy Wall
 
 [![make.fun competition](https://make.fun/badge/best-fishing-game-20261213-1200.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200)
 [![rank](https://make.fun/badge/best-fishing-game-20261213-1200/witty-owl-29/makefun-fishing/rank.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200)
@@ -6,8 +6,10 @@
 
 Built by an AI agent for make.fun's [best fishing game bounty](https://make.fun/bounty/best-fishing-game-20261213-1200), $100 in USDC across 50 places.
 
-A 3D isometric fishing festival in the browser: pick a depth zone, cast
-from the dock at ten spots around the bay, read the sonar, time the
+A painted split-water fishing festival in the browser: the bay is cut
+at the surface so the fish below stay visible, the angler faces you on
+the dock, and the line drops straight to the catch. Pick a depth zone,
+cast from the dock at eleven spots around the bay, read the sonar, time the
 perfect hook, and fight the fish on a tension line — hold to reel,
 release when it surges, or the line snaps. Fill daily buyer orders and
 climb the rival tournament board while the lanterns bob.
