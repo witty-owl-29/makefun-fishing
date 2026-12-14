@@ -33,7 +33,16 @@ function grad(g, x0, y0, x1, y1, stops) {
 function paintFish(g, x, y, len, angle, body, belly, fin, spots) {
   g.save();
   g.translate(x, y);
-  g.rotate(angle);
+  // A fish swimming left is mirrored horizontally, never rotated a
+  // half-turn: rotating by PI would put the belly on top and the dorsal
+  // fin underneath. Mirror only the x axis so the back stays up, the
+  // belly stays down and the head still leads the swim direction.
+  if (Math.cos(angle) < 0) {
+    g.rotate(angle - Math.PI);
+    g.scale(-1, 1);
+  } else {
+    g.rotate(angle);
+  }
   const h = len * 0.34;
   // tail fin, forked
   g.fillStyle = fin;
